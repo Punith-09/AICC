@@ -1,6 +1,8 @@
-import 'package:aicc/features/auth/presentation/login_screen.dart';
-import 'package:aicc/features/auth/presentation/welcome_Screen.dart';
+import 'package:aicc/core/constants/app_colors.dart';
+import 'package:aicc/core/constants/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'core/routes/app_routes.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -9,13 +11,15 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      title: 'AICC',
+
+      theme: AppTheme.darkTheme,
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      home: const WelcomeScreen()
+      // home: const HomeScreen(),
+      routerConfig: appRouter,
     );
   }
 }
