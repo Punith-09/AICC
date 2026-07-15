@@ -1,3 +1,4 @@
+import 'package:aicc/features/auth/presentation/signup_screen.dart';
 import 'package:flutter/material.dart';
 
 class Login extends StatefulWidget {
@@ -208,6 +209,48 @@ class _LoginState extends State<Login> {
                             _socialBtn(Icons.apple),
                             _socialBtn(Icons.facebook),
                           ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                ),
+              ),
+              /// Bottom Text (Outside Container)
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 50),
+                  child: RichText(
+                    text: TextSpan(
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 15,
+                      ),
+                      children: [
+                        const TextSpan(
+                          text: "Don't have an account yet? ",
+                        ),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const SignUpWizardPage(),
+                                ),
+                              );
+
+                            },
+                            child: const Text(
+                              "Sign Up Now",
+                              style: TextStyle(
+                                color: Color(0xFFE91E63),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),
