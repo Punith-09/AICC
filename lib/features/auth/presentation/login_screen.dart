@@ -1,5 +1,6 @@
 import 'package:aicc/features/auth/presentation/signup_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -174,7 +175,10 @@ class _LoginState extends State<Login> {
                                 borderRadius: BorderRadius.circular(15),
                               ),
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.go('/home');
+
+                            },
                             child: const Text(
                               "Log In to Dashboard →",
                               style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18,letterSpacing: 1,color: Colors.black54),

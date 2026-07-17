@@ -1,18 +1,25 @@
+import 'package:aicc/features/auditions/auditions_screen.dart';
+import 'package:aicc/features/auth/presentation/login_screen.dart';
+import 'package:aicc/features/auth/presentation/welcome_Screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
+import 'package:aicc/features/post/post_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/custom_bottom_navbar.dart';
+import '../../features/Messages/chat_screen.dart';
 import '../constants/app_colors.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/home',
+  initialLocation: '/welcome',
 
   routes: [
-    // GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
+    GoRoute(path: '/welcome', builder: (context, state) => WelcomeScreen()),
 
-    // GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+    GoRoute(path: '/login', builder: (context, state) => Login()),
+    GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
+
     ShellRoute(
       builder: (context, state, child) {
         return MainScreen(child: child);
@@ -24,18 +31,15 @@ final GoRouter appRouter = GoRouter(
           path: '/explore',
           builder: (context, state) => const ExploreScreen(),
         ),
-        // GoRoute(
-        //     path: '/menu',
-        //     builder: (context, state) => const MenuScreen()
-        // ),
-        // GoRoute(
-        //   path: '/settlements',
-        //   builder: (context, state) => const SettlementScreen(),
-        // ),
-        // GoRoute(
-        //   path: '/editProfile',
-        //   builder: (context, state) => const StoreDetailsScreen(),
-        // ),
+        GoRoute(
+          path: '/post',
+          builder: (context, state) => const PostScreen(),
+        ),
+        GoRoute(
+          path: '/auditions',
+          builder: (context, state) => const AIRecommendationScreen(),
+        ),
+
       ],
     ),
   ],
@@ -63,65 +67,6 @@ class MainScreen extends StatelessWidget {
       body: child,
 
       bottomNavigationBar:  const CustomBottomNavbar(),
-      // BottomNavigationBar(
-      //   backgroundColor: AppColors.card,
-      //
-      //   currentIndex: _getIndex(location),
-      //
-      //   onTap: (index) {
-      //     switch (index) {
-      //       case 0:
-      //         context.go('/home');
-      //         break;
-      //
-      //       case 1:
-      //         context.go('/explore');
-      //         break;
-      //
-      //       case 2:
-      //         context.go('/post');
-      //         break;
-      //
-      //       case 3:
-      //         context.go('/auditions');
-      //         break;
-      //       case 4:
-      //         context.go('/profile');
-      //         break;
-      //     }
-      //   },
-      //
-      //   type: BottomNavigationBarType.fixed,
-      //
-      //   selectedItemColor: AppColors.primary,
-      //   unselectedItemColor: AppColors.hint,
-      //
-      //   items: const [
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.home_outlined),
-      //       label: 'Home',
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.search_rounded),
-      //       label: 'Explore',
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //         icon: Icon(Icons.add),
-      //         label: 'Post'
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //         icon: Icon(Icons.mic),
-      //         label: 'Auditions'
-      //     ),
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.person_2_outlined),
-      //       label: 'Profile',
-      //     ),
-      //   ],
-      // ),
     );
   }
 }

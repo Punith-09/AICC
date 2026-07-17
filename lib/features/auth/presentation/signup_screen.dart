@@ -1,4 +1,6 @@
+import 'package:aicc/features/home/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 /// Drop this file into lib/ and open [SignUpWizardPage] from your app.
 class SignUpWizardPage extends StatefulWidget {
@@ -247,13 +249,24 @@ class _SignUpWizardPageState extends State<SignUpWizardPage> {
       ],
       Expanded(child: FilledButton(
         style: FilledButton.styleFrom(backgroundColor: Color(0xFF123B4A), padding: const EdgeInsets.symmetric(vertical: 15)),
-        onPressed: (){
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const Homepage(),
-            ),
-          );
+        onPressed: () {
+          if (_currentStep == _steps.length - 1) {
+            if (!(_formKeys[_currentStep].currentState?.validate() ?? false)) {
+              return;
+            }
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Profile submitted successfully!'),
+              ),
+            );
+
+            Future.delayed(const Duration(milliseconds: 500), () {
+              context.go('/home');
+            });
+          } else {
+            _next();
+          }
         },
         child: Text(_currentStep == 3 ? 'Submit profile' : 'Continue'),
       )),

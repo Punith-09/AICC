@@ -15,7 +15,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'AICC',
-
       theme: AppTheme.darkTheme,
       debugShowCheckedModeBanner: false,
       // home: const HomeScreen(),
