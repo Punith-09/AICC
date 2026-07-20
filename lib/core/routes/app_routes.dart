@@ -1,3 +1,4 @@
+import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -32,10 +33,10 @@ final GoRouter appRouter = GoRouter(
         //   path: '/settlements',
         //   builder: (context, state) => const SettlementScreen(),
         // ),
-        // GoRoute(
-        //   path: '/editProfile',
-        //   builder: (context, state) => const StoreDetailsScreen(),
-        // ),
+        GoRoute(
+          path: '/artistProfile',
+          builder: (context, state) => const ArtistProfileScreen(),
+        ),
       ],
     ),
   ],
@@ -51,7 +52,7 @@ class MainScreen extends StatelessWidget {
     if (location == '/explore') return 1;
     if (location == '/post') return 2;
     if (location == '/auditions') return 3;
-    if (location == '/profile') return 3;
+    if (location == '/artistProfile') return 3;
     return 0;
   }
 
@@ -60,68 +61,11 @@ class MainScreen extends StatelessWidget {
     final String location = GoRouterState.of(context).uri.toString();
 
     return Scaffold(
+      extendBody: true,
       body: child,
 
       bottomNavigationBar:  const CustomBottomNavbar(),
-      // BottomNavigationBar(
-      //   backgroundColor: AppColors.card,
-      //
-      //   currentIndex: _getIndex(location),
-      //
-      //   onTap: (index) {
-      //     switch (index) {
-      //       case 0:
-      //         context.go('/home');
-      //         break;
-      //
-      //       case 1:
-      //         context.go('/explore');
-      //         break;
-      //
-      //       case 2:
-      //         context.go('/post');
-      //         break;
-      //
-      //       case 3:
-      //         context.go('/auditions');
-      //         break;
-      //       case 4:
-      //         context.go('/profile');
-      //         break;
-      //     }
-      //   },
-      //
-      //   type: BottomNavigationBarType.fixed,
-      //
-      //   selectedItemColor: AppColors.primary,
-      //   unselectedItemColor: AppColors.hint,
-      //
-      //   items: const [
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.home_outlined),
-      //       label: 'Home',
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.search_rounded),
-      //       label: 'Explore',
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //         icon: Icon(Icons.add),
-      //         label: 'Post'
-      //     ),
-      //
-      //     BottomNavigationBarItem(
-      //         icon: Icon(Icons.mic),
-      //         label: 'Auditions'
-      //     ),
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.person_2_outlined),
-      //       label: 'Profile',
-      //     ),
-      //   ],
-      // ),
+
     );
   }
 }
