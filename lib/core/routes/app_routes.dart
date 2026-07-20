@@ -6,6 +6,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/custom_bottom_navbar.dart';
 import '../../features/Messages/chat_screen.dart';
+import '../../features/auditions/auditions_screen.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/welcome_Screen.dart';
+import '../../features/notifications/activity.dart';
+import '../../features/post/post_screen.dart';
 import '../constants/app_colors.dart';
 
 final GoRouter appRouter = GoRouter(
