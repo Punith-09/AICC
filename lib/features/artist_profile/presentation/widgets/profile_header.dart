@@ -39,10 +39,11 @@ class ProfileHeader extends StatelessWidget {
                   colors: [
                     Colors.transparent,
                     Colors.transparent,
-                    AppColors.background.withOpacity(.15),
-                    AppColors.background.withOpacity(.45),
-                    AppColors.background.withOpacity(.75),
-                    AppColors.background,
+                    Color(0xff1c5362).withOpacity(.15),
+                    Color(0xff1c5362).withOpacity(.25),
+                    Color(0xff143c49).withOpacity(.55),
+                    Color(0xff11343e),
+
                   ],
                   stops: const [
                     0.0,
