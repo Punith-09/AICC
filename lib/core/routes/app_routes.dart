@@ -1,10 +1,6 @@
-import 'package:aicc/features/auditions/auditions_screen.dart';
-import 'package:aicc/features/auth/presentation/login_screen.dart';
-import 'package:aicc/features/auth/presentation/welcome_Screen.dart';
+import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
-import 'package:aicc/features/notifications/activity.dart';
-import 'package:aicc/features/post/post_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,6 +41,18 @@ final GoRouter appRouter = GoRouter(
           builder: (context, state) => const ActivityScreen()
         ),
 
+        // GoRoute(
+        //     path: '/menu',
+        //     builder: (context, state) => const MenuScreen()
+        // ),
+        // GoRoute(
+        //   path: '/settlements',
+        //   builder: (context, state) => const SettlementScreen(),
+        // ),
+        GoRoute(
+          path: '/artistProfile',
+          builder: (context, state) => const ArtistProfileScreen(),
+        ),
       ],
     ),
   ],
@@ -60,7 +68,7 @@ class MainScreen extends StatelessWidget {
     if (location == '/explore') return 1;
     if (location == '/post') return 2;
     if (location == '/auditions') return 3;
-    if (location == '/profile') return 3;
+    if (location == '/artistProfile') return 3;
     return 0;
   }
 
@@ -69,9 +77,11 @@ class MainScreen extends StatelessWidget {
     final String location = GoRouterState.of(context).uri.toString();
 
     return Scaffold(
+      extendBody: true,
       body: child,
 
       bottomNavigationBar:  const CustomBottomNavbar(),
+
     );
   }
 }

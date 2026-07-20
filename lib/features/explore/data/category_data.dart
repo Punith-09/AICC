@@ -9,7 +9,7 @@ const categories = [
 
   ExploreCategory(
     title: "",
-    icon: LucideIcons.users,
+    icon: LucideIcons.slidersHorizontal,
   ),
 
   ExploreCategory(
