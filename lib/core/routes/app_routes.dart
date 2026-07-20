@@ -3,6 +3,7 @@ import 'package:aicc/features/auth/presentation/login_screen.dart';
 import 'package:aicc/features/auth/presentation/welcome_Screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
+import 'package:aicc/features/notifications/activity.dart';
 import 'package:aicc/features/post/post_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -38,6 +39,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/auditions',
           builder: (context, state) => const AIRecommendationScreen(),
+        ),
+        GoRoute(
+          path: '/activity',
+          builder: (context, state) => const ActivityScreen()
         ),
 
       ],

@@ -88,7 +88,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   children: const [
                     Center(
                       child: Chip(
-                        backgroundColor: Color(0xff2A2A35),
+                        backgroundColor:Color(0xFF0B1F2A),
                         label: Text(
                           "TODAY",
                           style: TextStyle(color: Colors.white70),
