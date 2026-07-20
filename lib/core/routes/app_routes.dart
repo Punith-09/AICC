@@ -1,4 +1,5 @@
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
+import 'package:aicc/features/auditions/audition_details.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ final GoRouter appRouter = GoRouter(
 
     GoRoute(path: '/login', builder: (context, state) => Login()),
     GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
+    GoRoute(path: '/auditionDetails',builder: (context,state)=> AuditionDetails()),
 
     ShellRoute(
       builder: (context, state, child) {
