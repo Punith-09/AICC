@@ -5,15 +5,23 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../common/widgets/custom_bottom_navbar.dart';
+import '../../features/Messages/chat_screen.dart';
+import '../../features/auditions/auditions_screen.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/welcome_Screen.dart';
+import '../../features/notifications/activity.dart';
+import '../../features/post/post_screen.dart';
 import '../constants/app_colors.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/home',
+  initialLocation: '/welcome',
 
   routes: [
-    // GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
+    GoRoute(path: '/welcome', builder: (context, state) => WelcomeScreen()),
 
-    // GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+    GoRoute(path: '/login', builder: (context, state) => Login()),
+    GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
+
     ShellRoute(
       builder: (context, state, child) {
         return MainScreen(child: child);
@@ -25,6 +33,19 @@ final GoRouter appRouter = GoRouter(
           path: '/explore',
           builder: (context, state) => const ExploreScreen(),
         ),
+        GoRoute(
+          path: '/post',
+          builder: (context, state) => const PostScreen(),
+        ),
+        GoRoute(
+          path: '/auditions',
+          builder: (context, state) => const AIRecommendationScreen(),
+        ),
+        GoRoute(
+          path: '/activity',
+          builder: (context, state) => const ActivityScreen()
+        ),
+
         // GoRoute(
         //     path: '/menu',
         //     builder: (context, state) => const MenuScreen()

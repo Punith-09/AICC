@@ -1,4 +1,6 @@
+import 'package:aicc/features/auth/presentation/signup_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -173,7 +175,10 @@ class _LoginState extends State<Login> {
                                 borderRadius: BorderRadius.circular(15),
                               ),
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.go('/home');
+
+                            },
                             child: const Text(
                               "Log In to Dashboard →",
                               style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18,letterSpacing: 1,color: Colors.black54),
@@ -208,6 +213,48 @@ class _LoginState extends State<Login> {
                             _socialBtn(Icons.apple),
                             _socialBtn(Icons.facebook),
                           ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                ),
+              ),
+              /// Bottom Text (Outside Container)
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 50),
+                  child: RichText(
+                    text: TextSpan(
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 15,
+                      ),
+                      children: [
+                        const TextSpan(
+                          text: "Don't have an account yet? ",
+                        ),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const SignUpWizardPage(),
+                                ),
+                              );
+
+                            },
+                            child: const Text(
+                              "Sign Up Now",
+                              style: TextStyle(
+                                color: Color(0xFFE91E63),
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),

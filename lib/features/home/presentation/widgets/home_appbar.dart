@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:go_router/go_router.dart";
 import "package:lucide_icons_flutter/lucide_icons.dart";
 
 import "../../../../core/constants/app_colors.dart";
@@ -30,7 +31,9 @@ class HomeAppbar extends StatelessWidget{
           children: [
             Icon(LucideIcons.mail,size: 26,),
             SizedBox(width: 35),
-            Icon(LucideIcons.bell,size: 26),
+            IconButton(onPressed: (){
+              context.go('/activity');
+            }, icon:Icon(LucideIcons.bell,size: 26))
           ],
         )
       ],
