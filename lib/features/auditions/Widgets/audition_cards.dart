@@ -19,7 +19,7 @@ class AuditionCards extends StatelessWidget{
           description:
           "High energy, urban hip hop backup dancers needed for a prominent music label's latest pop single. Fast pacing learning and coordination ability are required.",
           onView: () {context.go("/auditionDetails");},
-          onApply: () {},
+          onApply: () {context.go("/applyScreen");},
         ),
         AuditionCard(
           title: "Music Video Backup Dancer",
@@ -31,7 +31,7 @@ class AuditionCards extends StatelessWidget{
           description:
           "High energy, urban hip hop backup dancers needed for a prominent music label's latest pop single. Fast pacing learning and coordination ability are required.",
           onView: () {context.go("/auditionDetails");},
-          onApply: () {},
+          onApply: () {context.go("/applyScreen");},
         ),
         AuditionCard(
           title: "Music Video Backup Dancer",
@@ -43,7 +43,7 @@ class AuditionCards extends StatelessWidget{
           description:
           "High energy, urban hip hop backup dancers needed for a prominent music label's latest pop single. Fast pacing learning and coordination ability are required.",
           onView: () {context.go("/auditionDetails");},
-          onApply: () {},
+          onApply: () {context.go("/applyScreen");},
         ),
       ],
     );

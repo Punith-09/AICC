@@ -1,3 +1,4 @@
+import 'package:aicc/features/apply_job/presentation/apply_screen.dart';
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/auditions/audition_details.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
@@ -23,6 +24,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/login', builder: (context, state) => Login()),
     GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
     GoRoute(path: '/auditionDetails',builder: (context,state)=> AuditionDetails()),
+    GoRoute(path: '/applyScreen',builder: (context,state)=> ApplyScreen()),
 
     ShellRoute(
       builder: (context, state, child) {

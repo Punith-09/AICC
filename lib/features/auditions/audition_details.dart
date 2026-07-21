@@ -1,7 +1,6 @@
 import 'package:aicc/common/widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../core/constants/app_colors.dart';
 import 'Widgets/bottom_action_bar.dart';
 import 'Widgets/detail_card.dart';
@@ -35,7 +34,6 @@ class AuditionDetails extends StatelessWidget {
         child: SafeArea(
           child: Column(
             children: [
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Row(
