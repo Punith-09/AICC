@@ -1,4 +1,6 @@
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
+import 'package:aicc/features/auditions/audition_details.dart';
+import 'package:aicc/features/creator_profile/presentation/creator_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
 import 'package:aicc/features/roles/roles_screen.dart';
@@ -19,10 +21,13 @@ final GoRouter appRouter = GoRouter(
 
   routes: [
     GoRoute(path: '/welcome', builder: (context, state) => WelcomeScreen()),
-   //oRoute(path: '/role',builder: (context,state)=> audileScreen()),
+
     GoRoute(path: '/login', builder: (context, state) => Login()),
     GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
     GoRoute(path: '/role',builder: (context,state)=> ChooseRoleScreen()),
+    GoRoute(path: '/auditionDetails',builder: (context,state)=> AuditionDetails()),
+    GoRoute(path: '/applyScreen',builder: (context,state)=> ApplyScreen()),
+
     ShellRoute(
       builder: (context, state, child) {
         return MainScreen(child: child);
@@ -58,6 +63,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/artistProfile',
           builder: (context, state) => const ArtistProfileScreen(),
+        ),
+        GoRoute(
+          path: '/creatorProfile',
+          builder: (context, state) => const CreatorProfileScreen(),
         ),
       ],
     ),

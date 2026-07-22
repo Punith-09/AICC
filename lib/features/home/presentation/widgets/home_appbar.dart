@@ -29,11 +29,20 @@ class HomeAppbar extends StatelessWidget{
         ),
         Row(
           children: [
-            Icon(LucideIcons.mail,size: 26,),
+            IconButton(
+                onPressed: (){
+                  context.go("/creatorProfile");
+                  },
+                icon: Icon(LucideIcons.mail,size: 26,)
+            )
+            ,
             SizedBox(width: 35),
-            IconButton(onPressed: (){
-              context.go('/activity');
-            }, icon:Icon(LucideIcons.bell,size: 26))
+            IconButton(
+                onPressed: (){
+                  context.go('/activity');
+                  },
+                icon:Icon(LucideIcons.bell,size: 26)
+            )
           ],
         )
       ],

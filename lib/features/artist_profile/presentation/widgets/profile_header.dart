@@ -39,10 +39,11 @@ class ProfileHeader extends StatelessWidget {
                   colors: [
                     Colors.transparent,
                     Colors.transparent,
-                    AppColors.background.withOpacity(.15),
-                    AppColors.background.withOpacity(.45),
-                    AppColors.background.withOpacity(.75),
-                    AppColors.background,
+                    Color(0xff1c5362).withOpacity(.15),
+                    Color(0xff1c5362).withOpacity(.25),
+                    Color(0xff143c49).withOpacity(.55),
+                    Color(0xff11343e),
+
                   ],
                   stops: const [
                     0.0,
@@ -84,13 +85,87 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
 
+          // Positioned(
+          //   top: 18,
+          //   right: 16,
+          //   child: _CircleButton(
+          //     icon: LucideIcons.ellipsisVertical,
+          //     onTap: () {
+          //       // TODO: Show menu
+          //     },
+          //   ),
+          // ),
+
           Positioned(
             top: 18,
             right: 16,
-            child: _CircleButton(
-              icon: LucideIcons.ellipsisVertical,
-              onTap: () {
-                // TODO: Show menu
+            child: Builder(
+              builder: (context) {
+                return _CircleButton(
+                  icon: LucideIcons.ellipsisVertical,
+                  onTap: () async {
+                    final RenderBox button =
+                    context.findRenderObject() as RenderBox;
+                    final RenderBox overlay =
+                    Overlay.of(context).context.findRenderObject() as RenderBox;
+
+                    final position = RelativeRect.fromRect(
+                      Rect.fromPoints(
+                        button.localToGlobal(Offset.zero, ancestor: overlay),
+                        button.localToGlobal(
+                          button.size.bottomRight(Offset.zero),
+                          ancestor: overlay,
+                        ),
+                      ),
+                      Offset.zero & overlay.size,
+                    );
+
+                    final value = await showMenu<String>(
+                      context: context,
+                      position: position,
+                      color: const Color(0xFF1E2A38),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      items: const [
+                        PopupMenuItem(
+                          value: 'edit',
+                          child: Row(
+                            children: [
+                              Icon(Icons.edit_outlined, size: 20),
+                              SizedBox(width: 10),
+                              Text('Edit'),
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'logout',
+                          child: Row(
+                            children: [
+                              Icon(Icons.logout, size: 20, color: Colors.red),
+                              SizedBox(width: 10),
+                              Text(
+                                'Logout',
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+
+                    switch (value) {
+                      case 'edit':
+
+                        context.push('/edit-profile');
+                        break;
+
+                      case 'logout':
+                      context.go("/login");
+                        break;
+                    }
+                  },
+                );
               },
             ),
           ),
