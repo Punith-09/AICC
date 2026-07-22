@@ -239,12 +239,7 @@ class _LoginState extends State<Login> {
                           alignment: PlaceholderAlignment.middle,
                           child: GestureDetector(
                             onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const SignUpWizardPage(),
-                                ),
-                              );
+                              context.go('/role');
 
                             },
                             child: const Text(

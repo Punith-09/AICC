@@ -1,6 +1,7 @@
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
+import 'package:aicc/features/roles/roles_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,10 +19,10 @@ final GoRouter appRouter = GoRouter(
 
   routes: [
     GoRoute(path: '/welcome', builder: (context, state) => WelcomeScreen()),
-
+   //oRoute(path: '/role',builder: (context,state)=> audileScreen()),
     GoRoute(path: '/login', builder: (context, state) => Login()),
     GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
-
+    GoRoute(path: '/role',builder: (context,state)=> ChooseRoleScreen()),
     ShellRoute(
       builder: (context, state, child) {
         return MainScreen(child: child);

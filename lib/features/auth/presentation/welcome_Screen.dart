@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'login_screen.dart';
 
@@ -144,7 +145,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        context.go('/role');
+
+                      },
                       child: const Text(
                         "Create Account",
                         style: TextStyle(
