@@ -1,6 +1,7 @@
 import 'package:aicc/features/apply_job/presentation/apply_screen.dart';
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/auditions/audition_details.dart';
+import 'package:aicc/features/creator_profile/presentation/creator_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +62,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: '/artistProfile',
           builder: (context, state) => const ArtistProfileScreen(),
+        ),
+        GoRoute(
+          path: '/creatorProfile',
+          builder: (context, state) => const CreatorProfileScreen(),
         ),
       ],
     ),
