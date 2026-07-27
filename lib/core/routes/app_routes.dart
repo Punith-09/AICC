@@ -1,6 +1,7 @@
 import 'package:aicc/features/apply_job/presentation/apply_screen.dart';
 import 'package:aicc/features/artist_profile/presentation/artist_profile_screen.dart';
 import 'package:aicc/features/auditions/audition_details.dart';
+import 'package:aicc/features/auth/presentation/signup_screen.dart';
 import 'package:aicc/features/creator_profile/presentation/creator_profile_screen.dart';
 import 'package:aicc/features/explore/presentation/explore_screen.dart';
 import 'package:aicc/features/home/presentation/home_screen.dart';
@@ -23,6 +24,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/welcome', builder: (context, state) => WelcomeScreen()),
 
     GoRoute(path: '/login', builder: (context, state) => Login()),
+    GoRoute(path: '/signup', builder: (context, state) => SignUpWizardPage()),
+
     GoRoute(path: '/chat',builder: (context,state)=> ChatScreen()),
     GoRoute(path: '/auditionDetails',builder: (context,state)=> AuditionDetails()),
     GoRoute(path: '/applyScreen',builder: (context,state)=> ApplyScreen()),
@@ -77,14 +80,14 @@ class MainScreen extends StatelessWidget {
 
   const MainScreen({super.key, required this.child});
 
-  int _getIndex(String location) {
-    if (location == '/home') return 0;
-    if (location == '/explore') return 1;
-    if (location == '/post') return 2;
-    if (location == '/auditions') return 3;
-    if (location == '/artistProfile') return 3;
-    return 0;
-  }
+  // int _getIndex(String location) {
+  //   if (location == '/home') return 0;
+  //   if (location == '/explore') return 1;
+  //   if (location == '/post') return 2;
+  //   if (location == '/auditions') return 3;
+  //   if (location == '/artistProfile') return 3;
+  //   return 0;
+  // }
 
   @override
   Widget build(BuildContext context) {

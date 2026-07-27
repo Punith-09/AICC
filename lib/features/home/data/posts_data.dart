@@ -5,7 +5,7 @@ import '../../../common/models/post_model.dart';
 final List<PostModel> postsData = [
 
   const PostModel(
-    profileImage: "assets/images/profile2.jpeg",
+    profileImage: "assets/images/profile4.jpeg",
     userName: "Aryan Malhotra",
     location: "Mumbai, MH",
     isVerified: true,
@@ -17,7 +17,7 @@ final List<PostModel> postsData = [
   ),
 
   const PostModel(
-    profileImage: "assets/images/profile3.jpeg",
+    profileImage: "assets/images/profile4.jpeg",
     userName: "Kabir Singh",
     location: "Bangalore, KA",
     isVerified: true,
@@ -29,7 +29,7 @@ final List<PostModel> postsData = [
   ),
 
   const PostModel(
-    profileImage: "assets/images/profile3.jpeg",
+    profileImage: "assets/images/profile5.jpeg",
     userName: "Mark",
     location: "Bangalore, KA",
     isVerified: true,
@@ -41,7 +41,7 @@ final List<PostModel> postsData = [
   ),
 
   const PostModel(
-    profileImage: "assets/images/profile3.jpeg",
+    profileImage: "assets/images/profile2.jpeg",
     userName: "Kendal",
     location: "Bangalore, KA",
     isVerified: true,
@@ -52,7 +52,7 @@ final List<PostModel> postsData = [
     time: "YESTERDAY",
   ),
   const PostModel(
-    profileImage: "assets/images/profile3.jpeg",
+    profileImage: "assets/images/profile1.jpeg",
     userName: "Sara",
     location: "Bangalore, KA",
     isVerified: true,

@@ -1,6 +1,7 @@
 import 'package:aicc/features/auditions/Widgets/audition_cards.dart';
 import 'package:aicc/features/auditions/Widgets/audition_chips.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'Widgets/analytics_card.dart';
 import 'Widgets/audition_search_bar.dart';
@@ -88,7 +89,7 @@ class _AIRecommendationScreenState extends State<AIRecommendationScreen> {
 
                 const SizedBox(height: 20),
                 //
-                NewAuditionCard(onPressed: (){}),
+                NewAuditionCard(onPressed: (){context.go("/post");}),
 
                 const SizedBox(height: 20),
 

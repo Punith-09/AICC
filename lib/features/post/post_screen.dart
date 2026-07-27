@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class PostScreen extends StatefulWidget {
   const PostScreen({super.key});
@@ -21,7 +22,7 @@ class _PostScreenState extends State<PostScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        leading: const Icon(Icons.arrow_back, color: Colors.white),
+        leading: IconButton(onPressed:(){context.go("/home");}, icon: Icon(Icons.arrow_back, color: Colors.white)),
         title: const Text(
           "Create Audition",
           style: TextStyle(

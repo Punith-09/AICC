@@ -245,7 +245,6 @@ class _LoginState extends State<Login> {
                                   builder: (context) => const SignUpWizardPage(),
                                 ),
                               );
-
                             },
                             child: const Text(
                               "Sign Up Now",
