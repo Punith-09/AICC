@@ -22,9 +22,17 @@ class ExploreSearchBar extends StatelessWidget {
       height: 58,
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(colors: [
+          AppColors.primary,
+          AppColors.secondary,
+          AppColors.gradient
+        ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
         border: Border.all(
-          color: AppColors.card.withOpacity(.08),
+          color: AppColors.card.withOpacity(.1),
         ),
       ),
       child: TextField(

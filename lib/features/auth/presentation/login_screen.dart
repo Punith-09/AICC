@@ -66,13 +66,13 @@ class _LoginState extends State<Login> {
                 ),
               ),
 
-              /// 🧾 Bottom Card
+
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 100),
                   child: Container(
-                    height: 500,
+                    height: 480,
                     padding: const EdgeInsets.fromLTRB(30, 45, 30, 0),
                     decoration: BoxDecoration(
                       color: const Color(0xFF1E1E2C),

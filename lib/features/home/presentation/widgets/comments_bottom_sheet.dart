@@ -144,7 +144,7 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                 children: [
                   Expanded(
                     child: Container(
-                      padding: const EdgeInsets.all(1.5), // Border thickness
+                      padding: const EdgeInsets.all(1.5),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(14),
                         gradient: const LinearGradient(

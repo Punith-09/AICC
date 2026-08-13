@@ -38,6 +38,8 @@ class AppColors {
 
   static const Color secondary = Color(0xff276f8a);
 
+  static const Color gradient = Color(0xffCC3EFF);
+
   /// Backgrounds
   static const Color background = Color(0xff061B39);
 

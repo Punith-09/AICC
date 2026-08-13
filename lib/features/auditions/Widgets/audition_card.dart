@@ -200,7 +200,8 @@ class AuditionCard extends StatelessWidget {
                     gradient: const LinearGradient(
                       colors: [
                         AppColors.primary,
-                        AppColors.secondary,
+                        // AppColors.secondary,
+                        AppColors.gradient
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -220,6 +221,7 @@ class AuditionCard extends StatelessWidget {
                     ),
                     child: const Text(
                       "APPLY NOW",
+
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                       ),
